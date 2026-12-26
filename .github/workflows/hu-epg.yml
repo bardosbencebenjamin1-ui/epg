@@ -1,1 +1,35 @@
 
+name: Generate HU EPG
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # Naponta egyszer (UTC)
+  workflow_dispatch: # Kézi indítás gomb az Actions fülön
+
+permissions:
+  contents: write
+
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Grab Hungarian EPG
+        run: npm run grab --- --site=musor.tv --lang=hu --output=guide.xml
+
+      - name: Commit and push guide.xml
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guide.xml
+          git diff --staged --quiet || (git commit -m "Update HU EPG" && git push)
