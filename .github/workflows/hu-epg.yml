@@ -1,10 +1,9 @@
-
 name: Generate HU EPG
 
 on:
   schedule:
-    - cron: "0 4 * * *" # Naponta egyszer (UTC)
-  workflow_dispatch: # Kézi indítás gomb az Actions fülön
+    - cron: "0 4 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
